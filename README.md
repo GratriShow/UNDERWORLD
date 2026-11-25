@@ -73,6 +73,12 @@ Plus l'empire grossit, plus la ville se défend (`js/pressure.js`, détail sur l
 ## Son
 Effets et musiques libres de droits (CC0) téléchargés chez Kenney et sur OpenGameArt : voir `assets/audio/CREDITS.md`. Trois morceaux s'enchaînent en boucle, et la musique baisse pendant les mini-jeux. Les effets couvrent les clics, les notifications, les réussites et ratés en mini-jeu, les montées de niveau, les succès et les événements, avec des jingles au saxophone. Un bouton dans la barre du haut coupe le son. Les volumes et le changement de morceau se règlent dans Sauvegardes → Audio. Le moteur (`js/sound.js`) passe par des éléments `<audio>`, et fonctionne donc aussi en ouvrant `index.html` directement.
 
+## Mise en ligne, SEO et publicité
+Voir **[MISE-EN-LIGNE.md](MISE-EN-LIGNE.md)**. En résumé :
+- `sh scripts/preparer-mise-en-ligne.sh https://votre-domaine.fr` crée une copie prête à publier dans `dist/`.
+- SEO : balises et image de partage, données structurées, `guide.html`, sitemap, robots.txt et manifeste PWA.
+- Publicité : configurée dans `js/ads-config.js`, désactivée par défaut. Prévu : AdSense avec bannières, pauses et énergie contre une vidéo, plus un bandeau de consentement RGPD.
+
 ## Direction artistique
 
 - Palette « Nuit d'or » : noir profond, or (prestige), bleu électrique (données), violet (accent rare).

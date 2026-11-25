@@ -1,0 +1,22 @@
+/* UNDERWORLD — pages de contenu (guide, confidentialité, mentions légales) */
+:root { --bg: #080B12; --bg2: #101622; --gold: #D6A84F; --txt: #E9EDF5; --mut: #8993A5; --line: rgba(233, 237, 245, .08); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--txt); font: 16px/1.7 'Inter', system-ui, sans-serif; }
+a { color: var(--gold); }
+header.site { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 28px; border-bottom: 1px solid var(--line); background: var(--bg2); }
+header.site .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+header.site .brand img:first-child { width: 34px; }
+header.site .brand img:last-child { height: 13px; }
+.play { display: inline-block; padding: 10px 20px; border-radius: 6px; background: var(--gold); color: #140f05; font: 600 15px 'Outfit', sans-serif; text-decoration: none; }
+main.doc { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+main.doc h1 { font: 600 clamp(28px, 4vw, 40px)/1.2 'Outfit', sans-serif; margin: 0 0 12px; }
+main.doc h2 { font: 600 24px 'Outfit', sans-serif; margin: 44px 0 10px; color: var(--gold); }
+main.doc h3 { font: 600 18px 'Outfit', sans-serif; margin: 26px 0 6px; }
+main.doc p, main.doc li { color: #C9D0DC; }
+main.doc .lead { font-size: 18px; color: var(--txt); }
+main.doc table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+main.doc th, main.doc td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+main.doc th { color: var(--mut); font-weight: 500; }
+.todo { background: rgba(240, 93, 104, .14); color: #F5A3A9; padding: 0 4px; border-radius: 3px; }
+footer.site { border-top: 1px solid var(--line); padding: 24px; text-align: center; color: var(--mut); font-size: 14px; }
+footer.site a { margin: 0 8px; }

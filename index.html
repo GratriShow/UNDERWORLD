@@ -4,15 +4,69 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080B12">
-  <title>UNDERWORLD – De zéro à empire</title>
-  <meta name="description" content="Jeu de gestion, stratégie et RPG : bâtissez un empire à Port-Sombre en partant de 500 €.">
+  <title>UNDERWORLD – De zéro à empire · Jeu de gestion et de stratégie gratuit en ligne</title>
+  <meta name="description" content="Jeu de gestion gratuit dans le navigateur : partez de 500 €, enchaînez les petits boulots, ouvrez des commerces, investissez dans l'immobilier et affrontez les gangs rivaux pour bâtir un empire à Port-Sombre.">
+  <meta name="keywords" content="jeu de gestion, jeu de stratégie, jeu navigateur gratuit, tycoon, jeu de mafia, simulation économique, RPG, idle, jeu en ligne">
+  <meta name="author" content="UNDERWORLD">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="__SITE_URL__/">
+  <link rel="alternate" hreflang="fr" href="__SITE_URL__/">
+
+  <!-- Partage (Open Graph, X/Twitter) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UNDERWORLD">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="UNDERWORLD – De zéro à empire">
+  <meta property="og:description" content="Partez de 500 € et bâtissez un empire à Port-Sombre. Jeu de gestion et de stratégie gratuit, directement dans le navigateur.">
+  <meta property="og:url" content="__SITE_URL__/">
+  <meta property="og:image" content="__SITE_URL__/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo UNDERWORLD sur une ville de nuit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UNDERWORLD – De zéro à empire">
+  <meta name="twitter:description" content="Jeu de gestion et de stratégie gratuit : de 500 € à l'empire.">
+  <meta name="twitter:image" content="__SITE_URL__/assets/og-image.jpg">
+
+  <!-- Icônes et application installable -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- Données structurées : fiche de jeu pour les moteurs de recherche -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "UNDERWORLD – De zéro à empire",
+    "url": "__SITE_URL__/",
+    "image": "__SITE_URL__/assets/og-image.jpg",
+    "description": "Jeu de gestion, de stratégie et RPG gratuit dans le navigateur : partez de 500 € et bâtissez un empire à Port-Sombre.",
+    "inLanguage": "fr",
+    "genre": ["Gestion", "Stratégie", "Simulation économique", "RPG"],
+    "gamePlatform": ["Navigateur web", "PC", "Mobile"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Tous (navigateur web)",
+    "playMode": "SinglePlayer",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=30">
+  <link rel="stylesheet" href="css/style.css?v=31">
 </head>
 <body>
+  <noscript>
+    <div class="noscript">
+      <h1>UNDERWORLD – De zéro à empire</h1>
+      <p>UNDERWORLD est un jeu de gestion et de stratégie gratuit, jouable dans le navigateur. Vous débarquez à Port-Sombre avec 500 € et un appartement loué. Petits boulots, commerces, immobilier, bourse, réseau de contacts et guerre contre les organisations rivales : à vous de bâtir un empire.</p>
+      <p>Le jeu a besoin de JavaScript pour fonctionner. Activez-le puis rechargez la page.</p>
+      <p><a href="guide.html">Lire le guide du jeu</a> · <a href="confidentialite.html">Confidentialité</a></p>
+    </div>
+  </noscript>
   <div id="title" class="title"></div>
 
   <div id="app">
@@ -22,6 +76,7 @@
         <div class="brand-txt"><img class="brand-word" src="assets/logo-word.svg" alt="UNDERWORLD"><span>DE ZÉRO À EMPIRE</span></div>
       </div>
       <nav id="nav" aria-label="Navigation principale"></nav>
+      <div id="ad-side"></div>
       <div id="side-player"></div>
     </aside>
     <main>
@@ -38,37 +93,39 @@
   <div id="modal-root"></div>
   <div id="toasts" aria-live="polite"></div>
 
-  <script src="js/util.js?v=30"></script>
-  <script src="js/data.js?v=30"></script>
-  <script src="js/mods.js?v=30"></script>
-  <script src="js/economy.js?v=30"></script>
-  <script src="js/business.js?v=30"></script>
-  <script src="js/realestate.js?v=30"></script>
-  <script src="js/npc.js?v=30"></script>
-  <script src="js/rivals.js?v=30"></script>
-  <script src="js/progression.js?v=30"></script>
-  <script src="js/missions.js?v=30"></script>
-  <script src="js/events.js?v=30"></script>
-  <script src="js/sim.js?v=30"></script>
-  <script src="js/state.js?v=30"></script>
-  <script src="js/jobs.js?v=30"></script>
-  <script src="js/icons.js?v=30"></script>
-  <script src="js/art.js?v=30"></script>
-  <script src="js/photos.js?v=30"></script>
-  <script src="js/world.js?v=30"></script>
-  <script src="js/goals.js?v=30"></script>
-  <script src="js/charts.js?v=30"></script>
-  <script src="js/minigames.js?v=30"></script>
-  <script src="js/minigames2.js?v=30"></script>
-  <script src="js/ui.js?v=30"></script>
-  <script src="js/views.js?v=30"></script>
-  <script src="js/views-jobs.js?v=30"></script>
-  <script src="js/opps.js?v=30"></script>
-  <script src="js/views-depth.js?v=30"></script>
-  <script src="js/pressure.js?v=30"></script>
-  <script src="js/sound.js?v=30"></script>
-  <script src="js/tutorial.js?v=30"></script>
-  <script src="js/actions.js?v=30"></script>
-  <script src="js/main.js?v=30"></script>
+  <script src="js/util.js?v=31"></script>
+  <script src="js/data.js?v=31"></script>
+  <script src="js/mods.js?v=31"></script>
+  <script src="js/economy.js?v=31"></script>
+  <script src="js/business.js?v=31"></script>
+  <script src="js/realestate.js?v=31"></script>
+  <script src="js/npc.js?v=31"></script>
+  <script src="js/rivals.js?v=31"></script>
+  <script src="js/progression.js?v=31"></script>
+  <script src="js/missions.js?v=31"></script>
+  <script src="js/events.js?v=31"></script>
+  <script src="js/sim.js?v=31"></script>
+  <script src="js/state.js?v=31"></script>
+  <script src="js/jobs.js?v=31"></script>
+  <script src="js/icons.js?v=31"></script>
+  <script src="js/art.js?v=31"></script>
+  <script src="js/photos.js?v=31"></script>
+  <script src="js/world.js?v=31"></script>
+  <script src="js/goals.js?v=31"></script>
+  <script src="js/charts.js?v=31"></script>
+  <script src="js/minigames.js?v=31"></script>
+  <script src="js/minigames2.js?v=31"></script>
+  <script src="js/ui.js?v=31"></script>
+  <script src="js/views.js?v=31"></script>
+  <script src="js/views-jobs.js?v=31"></script>
+  <script src="js/opps.js?v=31"></script>
+  <script src="js/views-depth.js?v=31"></script>
+  <script src="js/pressure.js?v=31"></script>
+  <script src="js/sound.js?v=31"></script>
+  <script src="js/tutorial.js?v=31"></script>
+  <script src="js/ads-config.js?v=31"></script>
+  <script src="js/ads.js?v=31"></script>
+  <script src="js/actions.js?v=31"></script>
+  <script src="js/main.js?v=31"></script>
 </body>
 </html>

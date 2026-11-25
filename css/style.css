@@ -976,3 +976,29 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
 .field.range > span { display: flex; justify-content: space-between; }
 .field.range b { color: var(--txt); letter-spacing: 0; }
 .field.range input[type=range] { width: 100%; accent-color: var(--gold); }
+
+/* ---------- Sans JavaScript ---------- */
+.noscript { max-width: 680px; margin: 12vh auto; padding: 0 24px; color: var(--txt); font: 16px/1.6 var(--f-body); }
+.noscript h1 { font: 600 32px var(--f-title); color: var(--gold); }
+.noscript a { color: var(--gold); }
+
+/* ---------- Liens de l'écran titre ---------- */
+.title-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 12px; font-size: 12.5px; }
+.title-links a, .title-links button { color: var(--mut); text-decoration: none; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.title-links a:hover, .title-links button:hover { color: var(--gold); }
+
+/* ---------- Publicité (invisible tant qu'aucune régie n'est configurée) ---------- */
+.ad-slot { position: relative; margin: 14px auto 0; padding-top: 16px; text-align: center; }
+.ad-slot .ad-label { position: absolute; top: 0; left: 0; right: 0; font: 500 11px var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.ad-slot.title { width: min(728px, 100%); }
+.ad-slot.side { margin: 8px 12px 0; max-height: 280px; overflow: hidden; }
+.ad-slot.inline { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 26px; }
+.ad-slot.inline .ad-label { top: 10px; }
+.reward-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: rgba(56, 155, 255, .06); font-size: 13.5px; }
+.reward-bar > span { display: flex; align-items: center; gap: 8px; }
+.reward-bar .i { width: 16px; height: 16px; color: var(--blue); }
+#consent { position: fixed; z-index: 120; left: 50%; bottom: 20px; transform: translateX(-50%); width: min(640px, calc(100vw - 32px)); padding: 16px 18px; border-radius: 10px; background: var(--panel-solid); border: 1px solid var(--line2); box-shadow: 0 18px 48px rgba(0, 0, 0, .6); display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+#consent p { flex: 1 1 320px; margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--mut); }
+#consent p b { color: var(--txt); }
+#consent a { color: var(--gold); }
+.consent-b { display: flex; gap: 8px; }

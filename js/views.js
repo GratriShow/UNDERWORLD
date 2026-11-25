@@ -770,6 +770,7 @@
         <label class="btn sm ghost file">${ico('folder')}Importer une sauvegarde<input type="file" accept=".json,application/json" data-change="importSave"></label>
       </div>
       <p class="title-foot">500 €, un appartement loué, aucun réseau. ${D.CITY} vous attend.</p>
+      <nav class="title-links" aria-label="Informations"><a href="guide.html">Guide du jeu</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a>${UW.Ads && UW.Ads.enabled() ? '<button type="button" data-act="adsConsent">Gérer les cookies</button>' : ''}</nav>
     </div>`;
   };
 })(window.UW);
