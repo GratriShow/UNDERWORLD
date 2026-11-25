@@ -707,7 +707,9 @@
       <h4>Raccourcis clavier</h4><div class="dl"><span>Pause / reprise</span><span>Espace</span><span>Vitesse ×1 à ×8</span><span>1 – 4</span><span>Jour suivant</span><span>N</span><span>Fermer une fenêtre</span><span>Échap</span></div>`)}
     ${panel('Audio', (() => { const c = UW.Sound.cfg; const rng = (k, label) => `<label class="field range"><span>${label} <b class="num">${Math.round(c[k] * 100)} %</b></span><input type="range" min="0" max="100" step="5" value="${Math.round(c[k] * 100)}" data-change="audioVol" data-args='["${k}"]'></label>`;
       return `<label class="check"><input type="checkbox" ${c.muted ? '' : 'checked'} data-change="audioMute"> Son activé</label>
-      <label class="check"><input type="checkbox" ${c.musicOn ? 'checked' : ''} data-change="audioMusic"> Musique d'ambiance</label>${rng('sfx', 'Effets')}${rng('music', 'Musique')}`; })())}
+      <label class="check"><input type="checkbox" ${c.musicOn ? 'checked' : ''} data-change="audioMusic"> Musique d'ambiance</label>${rng('sfx', 'Effets')}${rng('music', 'Musique')}
+      <div class="row-sb sm"><span class="muted">Morceau : <b style="color:var(--txt)">${{ 'lights-at-night': 'Lights at Night', 'midnight-drive': 'Midnight Drive', 'electric-city': 'Electric City' }[UW.Sound.nowPlaying()]}</b></span>${btn(`${ico('next')}Suivant`, 'audioNext', [], 'xs')}</div>
+      <p class="muted sm" style="margin:8px 0 0">Sons et musiques libres de droits (CC0) : Kenney, Tsorthan Grove, congusbongus. Voir assets/audio/CREDITS.md.</p>`; })())}
     ${panel('Partie', `<div class="seg">${btn('Relancer le tutoriel', 'tutoRestart', [], 'sm')}${btn('Retour à l\'écran titre', 'toTitle', [], 'sm')}${btn('Nouvelle partie', 'newGamePrompt', [], 'sm danger')}</div>`)}</div></div></div>`;
   };
 

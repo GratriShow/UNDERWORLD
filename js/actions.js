@@ -198,6 +198,7 @@
   A.audioMute = () => { UW.Sound.toggleMute(); UI.renderTop(); return false; };
   A.audioVol = (k, v) => { UW.Sound.setVol(k, v / 100); UW.Sound.play(k === 'sfx' ? 'coin' : 'info'); };
   A.audioMusic = (on) => { UW.Sound.setMusicOn(on); };
+  A.audioNext = () => { UW.Sound.nextTrack(); };
   A.tutoSkip = () => { UW.Tuto.skip(S()); UI.toast('Tutoriel masqué. Vous pouvez le relancer depuis Sauvegardes.', 'info'); };
   A.tutoRestart = () => { UW.Tuto.restart(S()); A.go('dashboard'); };
   A.districtModal = (id) => { V.districtModal(S(), id); return false; };
