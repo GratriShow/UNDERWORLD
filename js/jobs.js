@@ -227,7 +227,7 @@
     const st = J.st(s, o.job);
     const tipMax = b * J.DEF[o.job].tips * (0.5 + st.rep / 100) * (1 + s.player.skills.charisme * 0.05) * (o.special === 'vip' ? 2 : 1) * (st.level >= 8 ? 1.2 : 1);
     const tw = J.twist(o);
-    return [b, b * 1.75 + tipMax * (tw && tw.tips ? tw.tips : 1) + b * 0.35 + (o.job === 'vendeur' ? b * 0.8 : 0)];
+    return [b, b * 1.75 + tipMax * (tw && tw.tips ? tw.tips : 1) + b * 0.25 + (o.job === 'vendeur' ? b * 0.8 : 0)];
   };
   J.estMinutes = (o) => Math.round(J.DEF[o.job].minutes * (0.8 + o.diff * 0.2) * (J.variant(o).min || 1));
 
@@ -282,7 +282,7 @@
       tip = b * def.tips * U.clamp(res.tip ?? score, 0, 1) * (0.5 + st.rep / 100) * (1 + s.player.skills.charisme * 0.05) * (sp && sp.tips ? sp.tips : 1) * (st.level >= 8 ? 1.2 : 1);
       commission = (res.commission || 0) * pi * (1 + 0.1 * (st.level - 1));
       if (tw && tw.tips) tip *= tw.tips;
-      if (objOk) objBonus = b * 0.35;
+      if (objOk) objBonus = b * 0.25;
       if (tw && tw.errx && !(res.errors > 0)) inspBonus = b * 0.25;
     }
     if (tw && tw.errx) res.damage = (res.damage || 0) * tw.errx;

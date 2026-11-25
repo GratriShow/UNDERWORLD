@@ -215,6 +215,7 @@
           ${[1, 2, 4, 8].map((x) => `<button class="sp-b ${!UI.st.paused && UI.st.speed === x ? 'on' : ''}" data-act="speed" data-args="[${x}]" title="Vitesse ×${x}">×${x}</button>`).join('')}
           <button class="sp-b" data-act="nextDay" title="Jour suivant (N)">${ico('next')}</button>
         </div>
+        <button class="icon-btn ${UW.Sound && UW.Sound.cfg.muted ? 'muted' : ''}" data-act="audioMute" title="${UW.Sound && UW.Sound.cfg.muted ? 'Réactiver le son' : 'Couper le son'}" aria-label="Son">${ico('music')}</button>
         <button class="icon-btn ${UI.st.notif ? 'on' : ''}" data-act="toggleNotif" title="Notifications">${ico('bell')}${unread ? `<span class="badge">${unread > 9 ? '9+' : unread}</span>` : ''}</button>
         <button class="icon-btn" data-act="go" data-args='["system"]' title="Paramètres">${ico('settings')}</button>
       </div>

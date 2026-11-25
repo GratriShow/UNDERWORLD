@@ -705,7 +705,10 @@
       <label class="check"><input type="checkbox" ${s.settings.pauseOnEvent ? 'checked' : ''} data-change="setting" data-args='["pauseOnEvent"]'> Mettre en pause lors d'un événement</label>
       <label class="check"><input type="checkbox" ${s.settings.autosave ? 'checked' : ''} data-change="setting" data-args='["autosave"]'> Sauvegarde automatique hebdomadaire</label>
       <h4>Raccourcis clavier</h4><div class="dl"><span>Pause / reprise</span><span>Espace</span><span>Vitesse ×1 à ×8</span><span>1 – 4</span><span>Jour suivant</span><span>N</span><span>Fermer une fenêtre</span><span>Échap</span></div>`)}
-    ${panel('Partie', `<div class="seg">${btn('Retour à l\'écran titre', 'toTitle', [], 'sm')}${btn('Nouvelle partie', 'newGamePrompt', [], 'sm danger')}</div>`)}</div></div></div>`;
+    ${panel('Audio', (() => { const c = UW.Sound.cfg; const rng = (k, label) => `<label class="field range"><span>${label} <b class="num">${Math.round(c[k] * 100)} %</b></span><input type="range" min="0" max="100" step="5" value="${Math.round(c[k] * 100)}" data-change="audioVol" data-args='["${k}"]'></label>`;
+      return `<label class="check"><input type="checkbox" ${c.muted ? '' : 'checked'} data-change="audioMute"> Son activé</label>
+      <label class="check"><input type="checkbox" ${c.musicOn ? 'checked' : ''} data-change="audioMusic"> Musique d'ambiance</label>${rng('sfx', 'Effets')}${rng('music', 'Musique')}`; })())}
+    ${panel('Partie', `<div class="seg">${btn('Relancer le tutoriel', 'tutoRestart', [], 'sm')}${btn('Retour à l\'écran titre', 'toTitle', [], 'sm')}${btn('Nouvelle partie', 'newGamePrompt', [], 'sm danger')}</div>`)}</div></div></div>`;
   };
 
   /* =================== MODALES SPÉCIALES =================== */

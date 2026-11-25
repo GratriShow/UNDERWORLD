@@ -20,7 +20,10 @@
     for (const r of s.rivals) if (r.alive) rivals += r.presence[b.district] || 0;
     if (UW.World) rivals += UW.World.indep(s, b.district) * 0.5;
     const dup = s.businesses.filter((x) => x !== b && x.type === b.type && x.district === b.district).length;
-    return Math.max(0.62, 1 / (1 + 0.03 * rivals)) * Math.pow(0.88, dup);
+    // cannibalisation : vos autres affaires de la même catégorie dans le quartier se partagent la clientèle
+    const cat = D.BTYPES[b.type].cat;
+    const sameCat = s.businesses.filter((x) => x !== b && x.type !== b.type && x.district === b.district && D.BTYPES[x.type].cat === cat).length;
+    return Math.max(0.62, 1 / (1 + 0.03 * rivals)) * Math.pow(0.88, dup) * Math.pow(0.95, sameCat);
   };
 
   B.managerPower = function (s, b) {
@@ -73,10 +76,12 @@
     return { rev, fixed, staffCost, mkt, costs, net: rev - costs, f };
   };
 
+  /** Surcharge de direction : au-delà de 8 affaires, celles sans gérant se dégradent (−1 qualité cible par affaire, max −25). */
+  B.overload = (s, b) => (b.managerId ? 0 : Math.min(25, Math.max(0, s.businesses.length - 8)));
   B.qualityTarget = function (s, b) {
     const ratio = b.staff / B.recStaff(b);
     return U.clamp(35 + b.level * 5 + D.MARKETING[b.marketing].q + D.PRICE_POLICIES[b.price].q + B.managerPower(s, b) * 1.5 +
-      (ratio >= 1 ? 8 : -18 * (1 - ratio)), 5, 100);
+      (ratio >= 1 ? 8 : -18 * (1 - ratio)) - B.overload(s, b), 5, 100);
   };
 
   B.daily = function (s) {

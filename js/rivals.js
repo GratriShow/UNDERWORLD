@@ -101,7 +101,7 @@
       const overlap = s.businesses.some((b) => (r.presence[b.district] || 0) > 0);
       const pnw = UW.Eco.netWorth(s);
       if (r.truce <= 0 && s.businesses.length) {
-        const p = r.aggression * 0.11 * sm.agg * (1 - r.relation / 120) * (overlap ? 1.4 : 0.5) * (pnw > 50000 ? 1 : 0.35);
+        const p = r.aggression * 0.11 * sm.agg * (1 - r.relation / 120) * (overlap ? 1.4 : 0.5) * (pnw > 50000 ? 1 : 0.35) * (UW.Pressure ? UW.Pressure.attackMult(s) : 1);
         if (Math.random() < p) Rv.attackPlayer(s, r);
       }
       // guerres entre rivaux
@@ -167,17 +167,22 @@
     let msg = '';
     switch (kind) {
       case 'sabotage': {
+        // plus votre empire est en vue, plus les opérations sont coordonnées (jusqu'à 3 cibles)
+        const n = UW.Pressure ? UW.Pressure.sabotageTargets(s) : 1;
+        const hit = [b, ...U.shuffle(s.businesses.filter((x) => x !== b)).slice(0, n - 1)];
         const days = U.rint(2, 5);
-        b.closed = Math.max(b.closed, days);
-        b.quality = Math.max(5, b.quality - 15);
-        msg = `${r.name} a saboté ${b.name} : fermé ${days} jours.`;
+        for (const x of hit) { x.closed = Math.max(x.closed, days); x.quality = Math.max(5, x.quality - 15); }
+        msg = hit.length > 1 ? `${r.name} frappe ${hit.length} de vos affaires en même temps (dont ${b.name}) : fermées ${days} jours.` : `${r.name} a saboté ${b.name} : fermé ${days} jours.`;
         break;
       }
-      case 'pricewar':
-        b.mods = b.mods || [];
-        b.mods.push({ mult: 0.8, days: 21, label: `Guerre des prix (${r.name})` });
-        msg = `${r.name} lance une guerre des prix contre ${b.name} : −20 % de revenus pendant 3 semaines.`;
+      case 'pricewar': {
+        // un empire installé subit la guerre des prix sur tout le quartier visé
+        const big = UW.Pressure && UW.Pressure.level(s) >= 40;
+        const hit = big ? s.businesses.filter((x) => x.district === b.district) : [b];
+        for (const x of hit) { x.mods = x.mods || []; x.mods.push({ mult: 0.8, days: 21, label: `Guerre des prix (${r.name})` }); }
+        msg = hit.length > 1 ? `${r.name} lance une guerre des prix dans tout le quartier ${D.DISTRICTS.find((d) => d.id === b.district).name} : ${hit.length} affaires à −20 % pendant 3 semaines.` : `${r.name} lance une guerre des prix contre ${b.name} : −20 % de revenus pendant 3 semaines.`;
         break;
+      }
       case 'poach': {
         const n = U.pick(s.npcs.filter((n) => n.hired && n.loyalty < 45));
         n.rival = r.id; n.hired = false;

@@ -948,3 +948,31 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
 .brand-mark { width: 38px; height: 38px; }
 .brand-word { display: block; height: 13px; width: auto; }
 .logo-lockup { display: block; width: min(540px, 100%); height: auto; margin: 0 0 34px -6px; filter: drop-shadow(0 14px 30px rgba(0, 0, 0, .55)); }
+
+/* ---------- Tutoriel guidé ---------- */
+#tuto { position: fixed; left: calc(var(--side) + 20px); bottom: 20px; z-index: 60; width: 320px; max-width: calc(100vw - 32px); padding: 14px 16px 16px; border-radius: 10px;
+  background: var(--panel-solid); border: 1px solid rgba(214, 168, 79, .35); box-shadow: 0 18px 48px rgba(0, 0, 0, .55); display: none; }
+#tuto.open { display: block; animation: rise .4s var(--ease); }
+#tuto .tuto-h { display: flex; align-items: center; justify-content: space-between; }
+#tuto .tuto-h .eyebrow { color: var(--gold); }
+#tuto .x { background: none; border: 0; color: var(--mut); cursor: pointer; padding: 4px; display: grid; place-items: center; }
+#tuto .x .i { width: 14px; height: 14px; }
+#tuto .x:hover { color: var(--txt); }
+#tuto h4 { margin: 4px 0 6px; font: 600 16px var(--f-title); }
+#tuto p { margin: 0 0 12px; color: var(--mut); font-size: 13px; line-height: 1.55; }
+#tuto p b { color: var(--txt); font-weight: 600; }
+.tuto-prog { display: flex; gap: 4px; margin-bottom: 12px; }
+.tuto-prog i { flex: 1; height: 3px; border-radius: 2px; background: rgba(233, 237, 245, .1); }
+.tuto-prog i.on { background: var(--gold); }
+.tuto-prog i.cur { background: rgba(214, 168, 79, .5); }
+.tuto-hl { position: relative; z-index: 2; outline: 2px solid var(--gold); outline-offset: 3px; animation: tutoPulse 1.6s ease-in-out infinite; }
+@keyframes tutoPulse { 50% { outline-color: rgba(214, 168, 79, .25); outline-offset: 6px; } }
+@media (max-width: 900px) { #tuto { left: 16px; bottom: 16px; } }
+@media (prefers-reduced-motion: reduce) { .tuto-hl { animation: none; } }
+
+/* ---------- Audio ---------- */
+.icon-btn.muted { color: var(--dim); }
+.icon-btn.muted::after { content: ''; position: absolute; width: 20px; height: 2px; background: var(--neg); border-radius: 1px; transform: rotate(-45deg); }
+.field.range > span { display: flex; justify-content: space-between; }
+.field.range b { color: var(--txt); letter-spacing: 0; }
+.field.range input[type=range] { width: 100%; accent-color: var(--gold); }

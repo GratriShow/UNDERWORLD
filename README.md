@@ -58,13 +58,28 @@ Voir `PLAN-REJOUABILITE.md` pour l'analyse et le plan priorisé.
 - **Opportunités rares** : liquidations, bâtiments historiques aux enchères, investisseurs, fusions, stars, krachs, galas, appels d'offres sous pli, start-ups ; enchères immobilières chaque lundi.
 - **6 scénarios de départ** et **10 succès cachés**.
 
+## Tutoriel
+Un guide en 7 étapes accompagne les nouvelles parties : premier petit boulot, horloge, premier commerce, réseau, mission, ambitions. L'élément à utiliser est mis en évidence, la progression est sauvegardée, et la fin rapporte 300 € et 200 XP. On peut le fermer à tout moment et le relancer depuis Sauvegardes → Partie.
+
+## Pression de fin de partie
+Plus l'empire grossit, plus la ville se défend (`js/pressure.js`, détail sur la page Rivaux) :
+- Notoriété de 0 à 100, calculée sur le patrimoine et le classement.
+- Attaques rivales plus fréquentes. Un sabotage peut toucher jusqu'à 3 affaires, et une guerre des prix tout un quartier.
+- Crises majeures dès 35 de notoriété, avec des montants proportionnels à la fortune : coalition, parquet financier, grève générale, raid financier.
+- Impôt progressif par tranches mensuelles (22 / 28 / 34 %). L'influence et les comptables le réduisent au plus de moitié.
+- Au-delà de 8 affaires, celles sans gérant perdent en qualité.
+- Les affaires de même catégorie dans un même quartier se partagent la clientèle.
+
+## Son
+Tout le son est synthétisé en Web Audio (`js/sound.js`), sans aucun fichier : musique d'ambiance générative, sons de l'interface, des notifications et des mini-jeux, jingles de résultat. Un bouton dans la barre du haut coupe le son, et les volumes se règlent dans Sauvegardes → Audio.
+
 ## Direction artistique
 
 - Palette « Nuit d'or » : noir profond, or (prestige), bleu électrique (données), violet (accent rare).
 - Typographies : Outfit (titres), Inter (texte), JetBrains Mono (chiffres).
 - Icônes vectorielles maison (`js/icons.js`), aucune emoji dans l'interface.
 - Illustrations générées à la volée (`js/art.js`) : panoramas nocturnes par quartier, page et événement, portraits de PNJ, emblèmes des rivaux.
-- Vraies photographies (Unsplash) pour l'accueil, l'écran titre, les quartiers, les métiers et plusieurs pages : voir `assets/img/CREDITS.md`. Pour en changer, renseignez `UW.Art.PHOTOS` (ex. `UW.Art.PHOTOS['d-docks'] = 'assets/docks.jpg'`) avant le chargement de `views.js`. Clés : `hero-main`, `title-bg`, `d-<quartier>`, `p-<page>`, `e-<événement>`, `cat-<catégorie>`.
+- Vraies photographies (Unsplash) pour l'accueil, l'écran titre, les quartiers, les métiers et plusieurs pages : voir `assets/img/CREDITS.md`. Pour en changer, renseignez `UW.Art.PHOTOS` (ex. `UW.Art.PHOTOS['d-docks'] = 'assets/docks.webp'`) avant le chargement de `views.js`. Clés : `hero-main`, `title-bg`, `d-<quartier>`, `p-<page>`, `e-<événement>`, `cat-<catégorie>`.
 
 ## Logo
 

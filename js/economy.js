@@ -116,7 +116,7 @@
     const m = s.ledger.month;
     const bizProfit = (m.inc.biz || 0) - (m.exp.bizcost || 0) - (m.exp.staff || 0);
     if (bizProfit > 0) {
-      const rate = E.taxRate(s);
+      const rate = E.taxRate(s, bizProfit);
       const tax = bizProfit * rate;
       E.pay(s, tax, 'tax');
       s.stats.taxesPaid += tax;
@@ -138,7 +138,24 @@
     if (s.loans.length < before) { s.stats.loansRepaid += before - s.loans.length; UW.State.log(s, 'Un prêt est intégralement remboursé.', 'good'); }
   };
 
-  E.taxRate = (s) => U.clamp(0.22 - UW.Mods.get(s, 'tax'), 0.08, 0.22);
+  /** Impôt progressif par tranches mensuelles de bénéfice (indexées sur les prix). */
+  E.TAX_BRACKETS = [[40000, 0.22], [200000, 0.28], [Infinity, 0.34]];
+  E.lastBizProfit = (s) => { const m = s.ledger.lastMonth; return m ? (m.inc.biz || 0) - (m.exp.bizcost || 0) - (m.exp.staff || 0) : 0; };
+  E.taxGross = function (s, profit) {
+    let tax = 0, lo = 0;
+    for (const [hi, r] of E.TAX_BRACKETS) {
+      const top = hi * s.eco.pi;
+      if (profit > lo) tax += (Math.min(profit, top) - lo) * r;
+      lo = top;
+    }
+    return tax;
+  };
+  E.taxRate = function (s, profit) {
+    if (profit === undefined) profit = E.lastBizProfit(s);
+    const gross = profit > 0 ? E.taxGross(s, profit) / profit : 0.22;
+    // influence et comptables réduisent l'impôt en proportion (au plus de moitié) : les tranches hautes restent lourdes
+    return U.clamp(gross * (1 - Math.min(0.5, UW.Mods.get(s, 'tax') * 2)), 0.06, 0.34);
+  };
 
   /* ---------- Crédit ---------- */
   E.loanRate = function (s) {

@@ -190,13 +190,15 @@
     UW.Main.start(st0);
     UW.State.save(UW.G, 'auto');
     UW.Views.resultModal('Bienvenue à Port-Sombre', `<b>${U.esc(name)}</b>, vous débarquez avec 500 € et un appartement loué dans le Quartier Nord.<br><br>
-      1. Faites des <b>petits boulots</b> (tableau de bord) pour réunir votre premier capital.<br>
-      2. Ouvrez un <b>stand de rue</b> dès que possible (onglet Entreprises).<br>
-      3. Lancez le temps avec <b>▶</b> en haut (ou la barre Espace). Chaque jour vos affaires produisent.<br>
-      4. Suivez les <b>chapitres</b> : ils guident votre ascension.`, 'welcome');
+      Le <b>guide</b> en bas à droite vous accompagne pendant vos premières minutes. Suivez-le, ou fermez-le si vous connaissez déjà la ville.`, 'welcome');
     return false;
   };
   A.newGamePrompt = () => { confirm('Nouvelle partie', 'Quitter la partie en cours ? Elle sera sauvegardée dans l\'emplacement automatique.', 'toTitle', [], 'Quitter'); return false; };
   A.toTitle = () => { if (UW.G) UW.State.save(UW.G, 'auto'); UI.st.modal = null; UI.renderModal(); UW.Main.showTitle(); return false; };
+  A.audioMute = () => { UW.Sound.toggleMute(); UI.renderTop(); return false; };
+  A.audioVol = (k, v) => { UW.Sound.setVol(k, v / 100); UW.Sound.play(k === 'sfx' ? 'coin' : 'info'); };
+  A.audioMusic = (on) => { UW.Sound.setMusicOn(on); };
+  A.tutoSkip = () => { UW.Tuto.skip(S()); UI.toast('Tutoriel masqué. Vous pouvez le relancer depuis Sauvegardes.', 'info'); };
+  A.tutoRestart = () => { UW.Tuto.restart(S()); A.go('dashboard'); };
   A.districtModal = (id) => { V.districtModal(S(), id); return false; };
 })(window.UW);

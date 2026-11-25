@@ -97,7 +97,7 @@
     let html = baseOffer(s, o);
     const v = UW.Jobs.variant(o), tw = UW.Jobs.twist(o), ob = UW.Jobs.obj(o);
     const extra = `<div class="contract"><b>${v.name}</b><small class="muted">${v.desc}</small>
-      <div class="chips">${tw ? `<span class="chip" style="--c:${tw.color}" title="${U.esc(tw.desc)}">${ico(tw.icon)}${tw.name}</span>` : ''}${ob ? `<span class="chip" style="--c:#36C98F" title="Bonus de 35 % du salaire et +40 % d'XP">${ico('target')}${ob.text}</span>` : ''}</div>${tw ? `<small class="muted">${tw.desc}</small>` : ''}</div>`;
+      <div class="chips">${tw ? `<span class="chip" style="--c:${tw.color}" title="${U.esc(tw.desc)}">${ico(tw.icon)}${tw.name}</span>` : ''}${ob ? `<span class="chip" style="--c:#36C98F" title="Bonus de 25 % du salaire et +40 % d'XP">${ico('target')}${ob.text}</span>` : ''}</div>${tw ? `<small class="muted">${tw.desc}</small>` : ''}</div>`;
     return html.replace('<div class="pay">', extra + '<div class="pay">');
   };
   // Fiches PNJ : ambition, liens, histoire
