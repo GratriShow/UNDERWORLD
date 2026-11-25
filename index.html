@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080B12">
+  <title>UNDERWORLD – De zéro à empire</title>
+  <meta name="description" content="Jeu de gestion, stratégie et RPG : bâtissez un empire à Port-Sombre en partant de 500 €.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=27">
+</head>
+<body>
+  <div id="title" class="title"></div>
+
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand">
+        <img class="brand-mark" src="assets/logo-mark.svg" alt="">
+        <div class="brand-txt"><img class="brand-word" src="assets/logo-word.svg" alt="UNDERWORLD"><span>DE ZÉRO À EMPIRE</span></div>
+      </div>
+      <nav id="nav" aria-label="Navigation principale"></nav>
+      <div id="side-player"></div>
+    </aside>
+    <main>
+      <header id="topbar-wrap">
+        <button class="burger" data-act="toggleNav" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+        <div id="topbar"></div>
+        <div class="dayprog"><span id="dayprog"></span></div>
+      </header>
+      <div id="ticker"></div>
+      <section id="view"></section>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="js/util.js?v=27"></script>
+  <script src="js/data.js?v=27"></script>
+  <script src="js/mods.js?v=27"></script>
+  <script src="js/economy.js?v=27"></script>
+  <script src="js/business.js?v=27"></script>
+  <script src="js/realestate.js?v=27"></script>
+  <script src="js/npc.js?v=27"></script>
+  <script src="js/rivals.js?v=27"></script>
+  <script src="js/progression.js?v=27"></script>
+  <script src="js/missions.js?v=27"></script>
+  <script src="js/events.js?v=27"></script>
+  <script src="js/sim.js?v=27"></script>
+  <script src="js/state.js?v=27"></script>
+  <script src="js/jobs.js?v=27"></script>
+  <script src="js/icons.js?v=27"></script>
+  <script src="js/art.js?v=27"></script>
+  <script src="js/photos.js?v=27"></script>
+  <script src="js/world.js?v=27"></script>
+  <script src="js/goals.js?v=27"></script>
+  <script src="js/charts.js?v=27"></script>
+  <script src="js/minigames.js?v=27"></script>
+  <script src="js/minigames2.js?v=27"></script>
+  <script src="js/ui.js?v=27"></script>
+  <script src="js/views.js?v=27"></script>
+  <script src="js/views-jobs.js?v=27"></script>
+  <script src="js/opps.js?v=27"></script>
+  <script src="js/views-depth.js?v=27"></script>
+  <script src="js/actions.js?v=27"></script>
+  <script src="js/main.js?v=27"></script>
+</body>
+</html>

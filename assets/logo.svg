@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 534 130" width="1068" height="260"><defs>
+  <linearGradient id="uwGold" gradientUnits="userSpaceOnUse" x1="30" y1="14" x2="88" y2="100"><stop offset="0" stop-color="#F6DC98"/><stop offset=".45" stop-color="#D6A84F"/><stop offset="1" stop-color="#8E6623"/></linearGradient>
+  <linearGradient id="uwBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2A44"/><stop offset="1" stop-color="#080B12"/></linearGradient>
+  <linearGradient id="uwShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+  <g transform="translate(5 5)"><path d="M60 5 L105 21 V62 C105 89 86 107 60 115 C34 107 15 89 15 62 V21 Z" fill="url(#uwBg)" stroke="url(#uwGold)" stroke-width="3"/>
+  <path d="M60 15 L95 27.5 V62 C95 83 80 97 60 104 C40 97 25 83 25 62 V27.5 Z" fill="none" stroke="#D6A84F" stroke-opacity=".35" stroke-width="1.2"/>
+  <g fill="url(#uwGold)">
+    <path d="M37 78 V45 L43.5 38 L50 45 V78 Z"/>
+    <path d="M70 78 V33 L76 25 L82 33 V78 Z"/>
+    <rect x="75.2" y="14" width="1.6" height="12" rx=".8"/>
+    <path d="M37 76 C37 92 47 99 59.5 99 C72 99 82 92 82 76 H70 C70 85 66 88.5 59.5 88.5 C53 88.5 50 85 50 76 Z"/>
+    <path d="M59.5 46 L64 53 L59.5 60 L55 53 Z"/>
+  </g>
+  <g fill="#0B111C" opacity=".75">
+    <rect x="41" y="50" width="2.4" height="3.4"/><rect x="45" y="50" width="2.4" height="3.4"/><rect x="41" y="57" width="2.4" height="3.4"/><rect x="45" y="57" width="2.4" height="3.4"/><rect x="41" y="64" width="2.4" height="3.4"/><rect x="45" y="64" width="2.4" height="3.4"/>
+    <rect x="73" y="38" width="2.4" height="3.4"/><rect x="77" y="38" width="2.4" height="3.4"/><rect x="73" y="45" width="2.4" height="3.4"/><rect x="77" y="45" width="2.4" height="3.4"/><rect x="73" y="52" width="2.4" height="3.4"/><rect x="77" y="52" width="2.4" height="3.4"/><rect x="73" y="59" width="2.4" height="3.4"/><rect x="77" y="59" width="2.4" height="3.4"/><rect x="73" y="66" width="2.4" height="3.4"/><rect x="77" y="66" width="2.4" height="3.4"/>
+  </g>
+  <path d="M30 30 L60 19 L90 30" fill="none" stroke="url(#uwShine)" stroke-width="2"/></g>
+  <g transform="translate(150 34)"><g fill="none" stroke="#E9EDF5" stroke-width="4.4" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="1.6"><path transform="translate(0 0)" d="M2 0 V19 C2 33 22 33 22 19 V0"/><path transform="translate(37 0)" d="M2 32 V0 L22 32 V0"/><path transform="translate(74 0)" d="M2 0 H10 C26 0 26 32 10 32 H2 Z"/><path transform="translate(111 0)" d="M21 0 H2 V32 H21 M2 16 H17"/><path transform="translate(147 0)" d="M2 32 V0 H12 C23.5 0 23.5 17 12 17 H2 M12 17 L22 32"/><path transform="translate(184 0)" d="M0 0 L7.5 32 L15 9 L22.5 32 L30 0"/><path transform="translate(227 0)" d="M14 0 C-4.7 0 -4.7 32 14 32 C32.7 32 32.7 0 14 0 Z"/><path transform="translate(268 0)" d="M2 32 V0 H12 C23.5 0 23.5 17 12 17 H2 M12 17 L22 32"/><path transform="translate(305 0)" d="M2 0 V32 H20"/><path transform="translate(340 0)" d="M2 0 H10 C26 0 26 32 10 32 H2 Z"/></g></g>
+  <rect x="150" y="82" width="364" height="1" fill="#D6A84F" opacity=".5"/>
+  <text x="332.0" y="104" text-anchor="middle" font-family="Outfit, Montserrat, Helvetica, Arial, sans-serif" font-weight="500" font-size="14" letter-spacing="9" fill="#D6A84F">DE ZÉRO À EMPIRE</text>
+</svg>

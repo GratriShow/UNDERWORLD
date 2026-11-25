@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-24T11:45:33.793Z",
+        "reason": "user brief: the user's request explicitly specified Inter for body text"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "css/style.css"
+        ],
+        "createdAt": "2026-11-24T13:23:03.446Z",
+        "reason": "Claude triage: L901 .belt-zone frames both edges of the sorting zone in the conveyor minigame (left and right borders), a functional gameplay marker, not a card accent"
+      }
+    ]
+  }
+}
