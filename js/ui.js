@@ -98,6 +98,17 @@
     const s = UW.G;
     if (!s || UI.st.modal || !s.queue.length) return;
     const q = s.queue[0];
+    // événements réglés automatiquement : un simple message, pas de fenêtre ni de pause
+    if (q.type === 'event') {
+      const ci = UW.Events.autoChoice(s, q);
+      if (ci >= 0) {
+        const ev = UW.Events.get(q.id);
+        const res = UW.Events.resolve(s, 0, ci);
+        UW.Prog.checkAchievements(s);
+        UI.toast(`<b>${ev.title}</b> · ${res}`, 'info');
+        return UI.processQueue();
+      }
+    }
     if (s.settings.pauseOnEvent) UI.setPaused(true);
     if (q.type === 'event') return UW.Views.eventModal(s, 0);
     s.queue.shift();

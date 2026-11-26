@@ -21,6 +21,26 @@
   A.form = (k, v) => { UI.st.form = UI.st.form || {}; UI.st.form[k] = v; };
   A.histRange = (n) => { UI.st.histRange = n; };
   A.setting = (k, v) => { S().settings[k] = !!v; };
+  A.officeHire = (t) => { const e = UW.Office.hire(S(), t); return e || ok(`${UW.Office.TIERS[t].name} en poste.`); };
+  A.officeDismiss = () => { UW.Office.dismiss(S()); return ok('Secrétariat fermé.'); };
+  A.officeSet = (k, v) => { UW.Office.ensure(S())[k] = !!v; };
+  A.officeBudget = (v) => { UW.Office.ensure(S()).budget = +v || 0; };
+  A.holdCreate = (k) => { const e = UW.Holding.create(S(), k); return e || ok(`Filiale ${UW.Holding.SUBS[k].name} créée.`); };
+  A.holdEmp = (k, d) => UW.Holding.setEmp(S(), k, d);
+  A.holdClose = (k) => { UW.Holding.close(S(), k); return ok('Filiale dissoute.', 'info'); };
+  A.holdSet = (k, key, v) => UW.Holding.set(S(), k, key, !!v);
+  A.holdSetVal = (k, key, v) => UW.Holding.set(S(), k, key, +v);
+  A.heistOpen = (id) => UW.Heists.open(S(), id);
+  A.heistCrew = (slot, v) => UW.Heists.setCrew(S(), slot, v);
+  A.heistApproach = (a) => UW.Heists.setApproach(S(), a);
+  A.heistPrep = (k, v) => UW.Heists.togglePrep(S(), k, v);
+  A.heistStart = () => UW.Heists.start(S());
+  A.heistChoose = (ci) => UW.Heists.choose(S(), ci);
+  A.heistClose = () => UW.Heists.close();
+  A.colBuy = (id) => { const e = UW.Collection.buy(S(), id); return e || ok('Nouvelle pièce dans votre collection.'); };
+  A.colSell = (id) => { UW.Collection.sell(S(), id); return ok('Pièce vendue.', 'info'); };
+  A.colExpo = () => { const r = UW.Collection.expo(S()); if (r && r.startsWith('Il faut')) return r; return ok(r); };
+  A.eventMode = (v) => { S().settings.events = v; UI.toast(v === 'all' ? 'Tous les événements s\'ouvriront en fenêtre.' : v === 'auto' ? 'Seules les crises vous demanderont une décision.' : 'Les événements sans décision se règlent seuls.', 'info'); };
 
   /* ---------- Petits boulots ---------- */
   A.oppStart = (uid) => { const e = UW.Opps.start(uid); if (typeof e === 'string') return e; };
@@ -155,7 +175,10 @@
     UI.st.modal = null;
     const res = UW.Events.resolve(s, qi, ci);
     UW.Prog.checkAchievements(s);
-    V.resultModal(ev ? ev.title : 'Événement', res, ev ? 'ev:' + ev.id : 'info');
+    // la conséquence s'affiche en message plutôt que dans une seconde fenêtre
+    UI.toast(`<b>${ev ? ev.title : 'Événement'}</b> · ${res}`, 'info');
+    UI.renderModal();
+    UI.processQueue();
   };
 
   /* ---------- Sauvegardes ---------- */

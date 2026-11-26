@@ -702,6 +702,8 @@
     }).join(''))}
     ${panel('Fichiers', `<p class="muted sm" style="margin-top:0">Exportez votre partie pour la conserver hors du navigateur ou la transférer.</p><div class="seg">${btn(`${ico('arrow')}Exporter (.json)`, 'exportSave', [], 'sm')}<label class="btn sm file">${ico('folder')}Importer…<input type="file" accept=".json,application/json" data-change="importSave"></label></div>`)}</div>
     <div class="stack">${panel('Paramètres', `
+      <label class="field"><span>Événements aléatoires</span><select data-change="eventMode">${[['minor', 'Fenêtre seulement s\'il faut décider'], ['auto', 'Fenêtre seulement pour les crises'], ['all', 'Toujours une fenêtre']].map(([v, l]) => `<option value="${v}" ${UW.Events.mode(s) === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <p class="muted sm" style="margin:4px 0 10px">Les événements réglés automatiquement s'affichent en message discret et restent dans le journal. En mode « crises », le premier choix proposé est appliqué.</p>
       <label class="check"><input type="checkbox" ${s.settings.pauseOnEvent ? 'checked' : ''} data-change="setting" data-args='["pauseOnEvent"]'> Mettre en pause lors d'un événement</label>
       <label class="check"><input type="checkbox" ${s.settings.autosave ? 'checked' : ''} data-change="setting" data-args='["autosave"]'> Sauvegarde automatique hebdomadaire</label>
       <h4>Raccourcis clavier</h4><div class="dl"><span>Pause / reprise</span><span>Espace</span><span>Vitesse ×1 à ×8</span><span>1 – 4</span><span>Jour suivant</span><span>N</span><span>Fermer une fenêtre</span><span>Échap</span></div>`)}

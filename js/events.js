@@ -290,6 +290,26 @@
 
   Ev.get = (id) => Ev.LIST.find((e) => e.id === id);
 
+  Ev.MIN_DAYS = 6;          // au moins 6 jours de jeu entre deux événements
+  Ev.MIN_REAL_MS = 40000;   // et au moins 40 s de temps réel
+  Ev.lastReal = -Infinity;
+
+  /** Mode de traitement : 'all' (toujours une fenêtre), 'minor' (sans décision → automatique), 'auto' (tout sauf les crises). */
+  Ev.mode = (s) => (s.settings && s.settings.events) || 'minor';
+  /** Renvoie l'index du choix à appliquer automatiquement, ou -1 si le joueur doit décider. */
+  Ev.autoChoice = function (s, q) {
+    const ev = Ev.get(q.id);
+    const mode = Ev.mode(s);
+    if (!ev || mode === 'all') return -1;
+    let ch;
+    try { ch = ev.choices(s, q.ctx); } catch (e) { return -1; }
+    const ok = ch.map((c, i) => (c.disabled ? -1 : i)).filter((i) => i >= 0);
+    if (!ok.length) return -1;
+    if (ch.length === 1) return ok[0];
+    if (mode === 'auto' && !ev.id.startsWith('cr_')) return ok[0];
+    return -1;
+  };
+
   Ev.daily = function (s) {
     // remboursements programmés
     if (s.flags.repay && s.flags.repay.length) {
@@ -303,6 +323,9 @@
     }
     if (s.queue.some((q) => q.type === 'event')) return;
     if (s.day < 5) return;
+    // délai minimum entre deux événements : en jours de jeu et en temps réel (sinon, en vitesse ×8, une fenêtre toutes les 3 s)
+    if (s.day - (s.flags.lastEvent || 0) < Ev.MIN_DAYS) return;
+    if (UW.UI && typeof performance !== 'undefined' && performance.now() - Ev.lastReal < Ev.MIN_REAL_MS) return;
     const p = 0.065 + s.player.heat / 1500;
     if (Math.random() > p) return;
     for (let i = 0; i < 5; i++) {
@@ -311,6 +334,8 @@
       const ctx = ev.prep(s);
       if (!ctx) continue;
       s.queue.push({ type: 'event', id: ev.id, ctx, day: s.day });
+      s.flags.lastEvent = s.day;
+      if (typeof performance !== 'undefined') Ev.lastReal = performance.now();
       s.stats.events++;
       return;
     }
